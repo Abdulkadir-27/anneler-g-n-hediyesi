@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anneler Günü Kutlu Olsun</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #1a1a1a;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 105, 180, 0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(255, 20, 147, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        h1 {
+            color: #ff69b4;
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(255, 105, 180, 0.7);
+        }
+
+        .sub-text {
+            color: #fff;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        .btn-kutla {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            background: linear-gradient(45deg, #ff1493, #ff69b4);
+            border: none;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.5);
+            transition: all 0.3s ease;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .btn-kutla:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(255, 20, 147, 0.8);
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 1;
+            filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.8));
+            animation: fly linear forwards;
+        }
+
+        @keyframes fly {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .footer {
+            margin-top: 20px;
+            color: #ffb6c1;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+            <h1>Canım Annem</h1>
+            <p class="sub-text">ANNELER GÜNÜN KUTLU OLSUN</p>
+            
+            <button class="btn-kutla" onclick="baslat()">Tıkla Bakalım</button>
+            
+            <div class="footer">
+                G-ALPHA KADİR'DEN <br>
+                YETER ALICI'YA
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            
+            // Farklı tonlarda pembe ışıklar
+            const colors = ['#ff1493', '#ff69b4', '#ffb6c1', '#db7093'];
+            heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        function baslat() {
+            // Patlama etkisi için bir anda çok kalp
+            for(let i = 0; i < 50; i++) {
+                setTimeout(createHeart, i * 20);
+            }
+            
+            // Sürekli akış için
+            setInterval(createHeart, 300);
+            
+            // Butonu gizle veya yazısını değiştir
+            const btn = document.querySelector('.btn-kutla');
+            btn.innerHTML = "Seni Çok Seviyorum!";
+            btn.style.background = "#333";
+            btn.disabled = true;
+        }
+    </script>
+</body>
+</html>
